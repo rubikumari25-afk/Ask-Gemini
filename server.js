@@ -47,10 +47,13 @@ app.post("/api/ask", async (req, res) => {
         const data = await response.json();
 
         if (!response.ok) {
-            return res.status(response.status).json({
-                error: "Gemini API request failed"
-            });
-        }
+    console.error("Gemini API error status:", response.status);
+    console.error("Gemini API error details:", data.error?.message || data);
+
+    return res.status(response.status).json({
+        error: "Gemini API request failed"
+    });
+}
 
         const answer = data.candidates[0].content.parts[0].text;
 
@@ -68,5 +71,5 @@ app.post("/api/ask", async (req, res) => {
 });
 
 app.listen(3000, () => {
-    console.log("Server is running on port 3000");
+    console.log("Server is running at http://localhost:3000");
 });
